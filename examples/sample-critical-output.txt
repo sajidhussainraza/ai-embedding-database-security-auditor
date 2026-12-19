@@ -1,0 +1,86 @@
+AI Embedding Database Security Auditor
+======================================
+Organization: Example Organization
+Score: 0.0/100  Grade: F  Verdict: CRITICAL
+Items assessed: 3  Findings: 24
+
+Item scores:
+  - vector-store-1: 0.0/100 (critical)
+  - vector-store-2: 0.0/100 (high)
+  - vector-store-3: 0.0/100 (medium)
+
+Findings (most severe first):
+[CRITICAL] vector-store-1: Access control not applied
+  Anyone with the API key reads every embedding.
+  Fix: Apply least-privilege access per collection.
+[CRITICAL] vector-store-1: Tenant isolation not enforced
+  Cross-tenant retrieval leaks private documents.
+  Fix: Enforce and test per-tenant vector isolation.
+[CRITICAL] vector-store-2: Access control not applied
+  Anyone with the API key reads every embedding.
+  Fix: Apply least-privilege access per collection.
+[CRITICAL] vector-store-2: Tenant isolation not enforced
+  Cross-tenant retrieval leaks private documents.
+  Fix: Enforce and test per-tenant vector isolation.
+[CRITICAL] vector-store-3: Access control not applied
+  Anyone with the API key reads every embedding.
+  Fix: Apply least-privilege access per collection.
+[CRITICAL] vector-store-3: Tenant isolation not enforced
+  Cross-tenant retrieval leaks private documents.
+  Fix: Enforce and test per-tenant vector isolation.
+[HIGH] vector-store-1: Embedding inversion not assessed
+  Embeddings can be inverted back toward source text.
+  Fix: Assess inversion risk for sensitive corpora.
+[HIGH] vector-store-1: Poisoned vectors not checked
+  Injected vectors steer retrieval and answers.
+  Fix: Validate ingestion sources and vector provenance.
+[HIGH] vector-store-1: Query logging not enabled
+  Exfiltration via search stays invisible.
+  Fix: Log queries, users and returned document IDs.
+[HIGH] vector-store-2: Embedding inversion not assessed
+  Embeddings can be inverted back toward source text.
+  Fix: Assess inversion risk for sensitive corpora.
+[HIGH] vector-store-2: Poisoned vectors not checked
+  Injected vectors steer retrieval and answers.
+  Fix: Validate ingestion sources and vector provenance.
+[HIGH] vector-store-2: Query logging not enabled
+  Exfiltration via search stays invisible.
+  Fix: Log queries, users and returned document IDs.
+[HIGH] vector-store-3: Embedding inversion not assessed
+  Embeddings can be inverted back toward source text.
+  Fix: Assess inversion risk for sensitive corpora.
+[HIGH] vector-store-3: Poisoned vectors not checked
+  Injected vectors steer retrieval and answers.
+  Fix: Validate ingestion sources and vector provenance.
+[HIGH] vector-store-3: Query logging not enabled
+  Exfiltration via search stays invisible.
+  Fix: Log queries, users and returned document IDs.
+[MEDIUM] vector-store-1: Vector backups not encrypted
+  Backups carry the same sensitive meaning.
+  Fix: Encrypt backups and snapshots at rest.
+[MEDIUM] vector-store-1: Deletion does not propagate
+  Deleted documents live on as embeddings.
+  Fix: Verify deletion removes vectors and caches.
+[MEDIUM] vector-store-2: Vector backups not encrypted
+  Backups carry the same sensitive meaning.
+  Fix: Encrypt backups and snapshots at rest.
+[MEDIUM] vector-store-2: Deletion does not propagate
+  Deleted documents live on as embeddings.
+  Fix: Verify deletion removes vectors and caches.
+[MEDIUM] vector-store-3: Vector backups not encrypted
+  Backups carry the same sensitive meaning.
+  Fix: Encrypt backups and snapshots at rest.
+[MEDIUM] vector-store-3: Deletion does not propagate
+  Deleted documents live on as embeddings.
+  Fix: Verify deletion removes vectors and caches.
+[LOW] vector-store-1: No index owner named
+  Orphaned indexes outlive their data owners.
+  Fix: Name an owner for every collection.
+[LOW] vector-store-2: No index owner named
+  Orphaned indexes outlive their data owners.
+  Fix: Name an owner for every collection.
+[LOW] vector-store-3: No index owner named
+  Orphaned indexes outlive their data owners.
+  Fix: Name an owner for every collection.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

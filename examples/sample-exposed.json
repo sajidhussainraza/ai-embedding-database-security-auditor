@@ -1,0 +1,41 @@
+{
+  "organization": "Example Organization",
+  "vector_stores": [
+    {
+      "id": "vector-store-1",
+      "criticality": "critical",
+      "tenant_isolation_enforced": false,
+      "access_control_applied": true,
+      "inversion_risk_assessed": false,
+      "poisoned_vectors_checked": true,
+      "query_logging_enabled": false,
+      "backups_encrypted": true,
+      "deletion_propagates": false,
+      "index_owner_named": true
+    },
+    {
+      "id": "vector-store-2",
+      "criticality": "high",
+      "tenant_isolation_enforced": true,
+      "access_control_applied": false,
+      "inversion_risk_assessed": true,
+      "poisoned_vectors_checked": false,
+      "query_logging_enabled": true,
+      "backups_encrypted": false,
+      "deletion_propagates": true,
+      "index_owner_named": false
+    },
+    {
+      "id": "vector-store-3",
+      "criticality": "medium",
+      "tenant_isolation_enforced": false,
+      "access_control_applied": true,
+      "inversion_risk_assessed": false,
+      "poisoned_vectors_checked": true,
+      "query_logging_enabled": false,
+      "backups_encrypted": true,
+      "deletion_propagates": false,
+      "index_owner_named": true
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "tool": "ai-embedding-database-security-auditor",
+  "version": "1.0.0",
+  "title": "AI Embedding Database Security Auditor",
+  "organization": "Example Organization",
+  "score": 48.5,
+  "grade": "D",
+  "verdict": "UNGUARDED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "vector-store-1",
+      "score": 46.0,
+      "label": "critical"
+    },
+    {
+      "id": "vector-store-2",
+      "score": 54.0,
+      "label": "high"
+    },
+    {
+      "id": "vector-store-3",
+      "score": 46.0,
+      "label": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "vector-store-1",
+      "id": "tenant_isolation_enforced",
+      "title": "Tenant isolation not enforced",
+      "detail": "Cross-tenant retrieval leaks private documents.",
+      "fix": "Enforce and test per-tenant vector isolation."
+    },
+    {
+      "severity": "critical",
+      "subject": "vector-store-2",
+      "id": "access_control_applied",
+      "title": "Access control not applied",
+      "detail": "Anyone with the API key reads every embedding.",
+      "fix": "Apply least-privilege access per collection."
+    },
+    {
+      "severity": "critical",
+      "subject": "vector-store-3",
+      "id": "tenant_isolation_enforced",
+      "title": "Tenant isolation not enforced",
+      "detail": "Cross-tenant retrieval leaks private documents.",
+      "fix": "Enforce and test per-tenant vector isolation."
+    },
+    {
+      "severity": "high",
+      "subject": "vector-store-1",
+      "id": "inversion_risk_assessed",
+      "title": "Embedding inversion not assessed",
+      "detail": "Embeddings can be inverted back toward source text.",
+      "fix": "Assess inversion risk for sensitive corpora."
+    },
+    {
+      "severity": "high",
+      "subject": "vector-store-1",
+      "id": "query_logging_enabled",
+      "title": "Query logging not enabled",
+      "detail": "Exfiltration via search stays invisible.",
+      "fix": "Log queries, users and returned document IDs."
+    },
+    {
+      "severity": "high",
+      "subject": "vector-store-2",
+      "id": "poisoned_vectors_checked",
+      "title": "Poisoned vectors not checked",
+      "detail": "Injected vectors steer retrieval and answers.",
+      "fix": "Validate ingestion sources and vector provenance."
+    },
+    {
+      "severity": "high",
+      "subject": "vector-store-3",
+      "id": "inversion_risk_assessed",
+      "title": "Embedding inversion not assessed",
+      "detail": "Embeddings can be inverted back toward source text.",
+      "fix": "Assess inversion risk for sensitive corpora."
+    },
+    {
+      "severity": "high",
+      "subject": "vector-store-3",
+      "id": "query_logging_enabled",
+      "title": "Query logging not enabled",
+      "detail": "Exfiltration via search stays invisible.",
+      "fix": "Log queries, users and returned document IDs."
+    },
+    {
+      "severity": "medium",
+      "subject": "vector-store-1",
+      "id": "deletion_propagates",
+      "title": "Deletion does not propagate",
+      "detail": "Deleted documents live on as embeddings.",
+      "fix": "Verify deletion removes vectors and caches."
+    },
+    {
+      "severity": "medium",
+      "subject": "vector-store-2",
+      "id": "backups_encrypted",
+      "title": "Vector backups not encrypted",
+      "detail": "Backups carry the same sensitive meaning.",
+      "fix": "Encrypt backups and snapshots at rest."
+    },
+    {
+      "severity": "medium",
+      "subject": "vector-store-3",
+      "id": "deletion_propagates",
+      "title": "Deletion does not propagate",
+      "detail": "Deleted documents live on as embeddings.",
+      "fix": "Verify deletion removes vectors and caches."
+    },
+    {
+      "severity": "low",
+      "subject": "vector-store-2",
+      "id": "index_owner_named",
+      "title": "No index owner named",
+      "detail": "Orphaned indexes outlive their data owners.",
+      "fix": "Name an owner for every collection."
+    }
+  ]
+}
